@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Brain Level Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    width:360px;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    background:#00c6ff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#0072ff;
+}
+
+.progress{
+    margin:25px auto;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:conic-gradient(#00ffcc 0deg, #444 0deg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+#message{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:yellow;
+    top:-10px;
+    animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🧠 Ultimate Brain Checker</h2>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="generate()">Check Intelligence</button>
+
+    <div class="progress" id="progress">0%</div>
+    <div id="message"></div>
+</div>
+
+<script>
+function generate(){
+    const name = document.getElementById("username").value;
+    const progress = document.getElementById("progress");
+    const message = document.getElementById("message");
+
+    if(name === ""){
+        alert("Please enter your name!");
+        return;
+    }
+
+    let percentage = Math.floor(Math.random()*100)+1;
+    let count = 0;
+
+    let interval = setInterval(()=>{
+        if(count >= percentage){
+            clearInterval(interval);
+            showMessage(percentage, name);
+        } else {
+            count++;
+            progress.innerHTML = count + "%";
+            progress.style.background =
+                `conic-gradient(#00ffcc ${count*3.6}deg, #444 0deg)`;
+        }
+    },15);
+}
+
+function showMessage(p, name){
+    const message = document.getElementById("message");
+    let text="";
+    let color="#00ffcc";
+
+    if(p>=90){
+        text="🧠 ULTRA GENIUS! BIG BRAIN SUPREMACY!";
+        color="#ffd700";
+        createConfetti();
+    }
+    else if(p>=70){
+        text="🔥 Highly Intelligent Mastermind!";
+        color="#00ffcc";
+    }
+    else if(p>=50){
+        text="😎 Smart & Sharp Thinker!";
+        color="#00bfff";
+    }
+    else if(p>=30){
+        text="🙂 Normal Human Brain Power!";
+        color="#ff9800";
+    }
+    else{
+        text="😂 Small Brain Mode Activated!";
+        color="#ff4d4d";
+    }
+
+    document.getElementById("progress").style.background =
+        `conic-gradient(${color} ${p*3.6}deg, #444 0deg)`;
+
+    message.innerHTML = name + ", your intelligence level is " + p + "%<br><br>" + text;
+}
+
+function createConfetti(){
+    for(let i=0;i<40;i++){
+        let confetti=document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left=Math.random()*100+"vw";
+        confetti.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        confetti.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{confetti.remove();},3000);
+    }
+}
+</script>
+
+</body>
+</html>
